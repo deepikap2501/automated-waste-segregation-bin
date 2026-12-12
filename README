@@ -1,0 +1,67 @@
+# Automated Waste Segregation Bin
+
+An Arduino Uno prototype that routes waste into three compartments (**Metal**, **Wet** and **Dry**) using a metal-detection sensor, a rain/moisture sensor and two servo-controlled gates.
+
+Built by **Team Chrono Logic** during a 24-hour hackathon.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Hardware Required](#hardware-required)
+- [Pin Configuration](#pin-configuration)
+- [Wiring](#wiring)
+- [How It Works](#how-it-works)
+- [Software Setup](#software-setup)
+- [Usage](#usage)
+- [Known Limitations](#known-limitations)
+- [Future Enhancements](#future-enhancements)
+- [Project Structure](#project-structure)
+- [Team](#team)
+- [License](#license)
+
+---
+
+## Overview
+
+Manual waste segregation depends on people identifying the waste type and placing it in the correct bin. Mixed disposal makes recycling and later sorting harder. This prototype demonstrates a low-cost, sensor-based approach: an item dropped on the inclined entry path is checked for metal and moisture, and servo gates direct it to the matching compartment.
+
+This is a **demonstration prototype**. It shows the basic concept of sensor-assisted waste routing. It has not been tested for measured sorting accuracy.
+
+## Features
+
+- Three labelled compartments: Dry, Wet and Metal
+- Metal detection with a digital sensor
+- Wet-waste detection with an analog rain/moisture sensor
+- Two servo motors acting as sorting gates
+- Dry waste as the default route when no other condition is triggered
+- Simple, low-cost components that are easy to rebuild
+
+## Hardware Required
+
+| # | Component | Purpose |
+|---|-----------|---------|
+| 1 | Arduino Uno | Main controller |
+| 2 | Digital metal-detection module | Detects metal items (LOW = metal) |
+| 3 | Analog rain/moisture sensor | Detects wetness (proxy for wet waste) |
+| 4 | Servo motor (metal route) | Opens the metal gate |
+| 5 | Servo motor (wet route) | Opens the wet gate |
+| 6 | Breadboard and jumper wires | Prototyping connections |
+| 7 | Fabricated bin structure | Board-based enclosure with inclined entry path and three compartments |
+| 8 | Arduino IDE with Servo library | Write and upload the program |
+
+## Pin Configuration
+
+| Function | Arduino Pin | Notes |
+|----------|-------------|-------|
+| Metal sensor (digital output) | D8 | LOW = metal detected |
+| Rain/moisture sensor (analog output) | A0 | Wet if reading is below 500 |
+| Metal-route servo signal | D9 | 90° when metal detected, otherwise 0° |
+| Wet-route servo signal | D10 | 90° when wet detected, otherwise 0° |
+| Serial communication | USB | 9600 baud |
+
+## Wiring
+
+| Module | Module Pin | Arduino Pin
