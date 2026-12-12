@@ -1,67 +1,127 @@
-# Automated Waste Segregation Bin
 
-An Arduino Uno prototype that routes waste into three compartments (**Metal**, **Wet** and **Dry**) using a metal-detection sensor, a rain/moisture sensor and two servo-controlled gates.
 
-Built by **Team Chrono Logic** during a 24-hour hackathon.
 
----
 
-## Table of Contents
+Automated Waste Segregation Bin
 
-- [Overview](#overview)
-- [Features](#features)
-- [Hardware Required](#hardware-required)
-- [Pin Configuration](#pin-configuration)
-- [Wiring](#wiring)
-- [How It Works](#how-it-works)
-- [Software Setup](#software-setup)
-- [Usage](#usage)
-- [Known Limitations](#known-limitations)
-- [Future Enhancements](#future-enhancements)
-- [Project Structure](#project-structure)
-- [Team](#team)
-- [License](#license)
+An Arduino Uno prototype that routes waste into three compartments (Metal, Wet and Dry) using a metal-detection sensor, a rain/moisture sensor and two servo-controlled gates.
 
----
+Built by Team Chrono Logic during a 24-hour hackathon.
 
-## Overview
+Table of Contents
 
-Manual waste segregation depends on people identifying the waste type and placing it in the correct bin. Mixed disposal makes recycling and later sorting harder. This prototype demonstrates a low-cost, sensor-based approach: an item dropped on the inclined entry path is checked for metal and moisture, and servo gates direct it to the matching compartment.
+Overview
+Features
+Hardware Required
+Pin Configuration
+How It Works
+Software Setup
+Usage and Testing
+Known Limitations
+Future Enhancements
+Project Structure
+Team
 
-This is a **demonstration prototype**. It shows the basic concept of sensor-assisted waste routing. It has not been tested for measured sorting accuracy.
+Overview
 
-## Features
+Manual waste segregation depends on people identifying the waste type and placing it in the correct bin. When waste is mixed, recycling and disposal become harder. This prototype demonstrates a low-cost, sensor-based approach: an item placed on the inclined entry path is checked for metal and moisture, and servo-controlled gates direct it to the matching compartment.
 
-- Three labelled compartments: Dry, Wet and Metal
-- Metal detection with a digital sensor
-- Wet-waste detection with an analog rain/moisture sensor
-- Two servo motors acting as sorting gates
-- Dry waste as the default route when no other condition is triggered
-- Simple, low-cost components that are easy to rebuild
+This is a demonstration prototype. It shows the basic concept of sensor-assisted waste routing. Measured sorting accuracy has not been tested.
 
-## Hardware Required
+Features
 
-| # | Component | Purpose |
-|---|-----------|---------|
-| 1 | Arduino Uno | Main controller |
-| 2 | Digital metal-detection module | Detects metal items (LOW = metal) |
-| 3 | Analog rain/moisture sensor | Detects wetness (proxy for wet waste) |
-| 4 | Servo motor (metal route) | Opens the metal gate |
-| 5 | Servo motor (wet route) | Opens the wet gate |
-| 6 | Breadboard and jumper wires | Prototyping connections |
-| 7 | Fabricated bin structure | Board-based enclosure with inclined entry path and three compartments |
-| 8 | Arduino IDE with Servo library | Write and upload the program |
+Three labelled compartments: Dry, Wet and Metal
+Metal detection using a digital sensor
+Wet-waste detection using an analog rain/moisture sensor
+Two servo motors acting as sorting gates
+Dry waste as the default route when no other condition is triggered
 
-## Pin Configuration
+Hardware Required
 
-| Function | Arduino Pin | Notes |
-|----------|-------------|-------|
-| Metal sensor (digital output) | D8 | LOW = metal detected |
-| Rain/moisture sensor (analog output) | A0 | Wet if reading is below 500 |
-| Metal-route servo signal | D9 | 90° when metal detected, otherwise 0° |
-| Wet-route servo signal | D10 | 90° when wet detected, otherwise 0° |
-| Serial communication | USB | 9600 baud |
+Arduino Uno: main controller that reads sensors and drives servos
+Digital metal-detection module: detects metal (output goes LOW when metal is detected)
+Analog rain/moisture sensor: detects wetness as a proxy for wet waste
+Servo motor (metal route): moves the metal gate
+Servo motor (wet route): moves the wet gate
+Breadboard and jumper wires: prototyping connections
+Fabricated bin structure: board-based enclosure with an inclined entry path and three labelled compartments
+Arduino IDE with Servo library: writes, compiles and uploads the program
 
-## Wiring
+Pin Configuration
 
-| Module | Module Pin | Arduino Pin
+Metal sensor (digital output): D8, LOW = metal detected
+Rain/moisture sensor (analog output): A0, wet when reading is below 500
+Metal-route servo signal: D9, 90° when metal detected, otherwise 0°
+Wet-route servo signal: D10, 90° when wet detected, otherwise 0°
+Serial communication: USB, 9600 baud
+
+How It Works
+
+1. An item is placed on the inclined entry path.
+2. The metal sensor is read on D8. If it reads LOW, the metal servo moves to 90° for 3 seconds.
+3. The rain/moisture sensor is read on A0. If the value is below 500, the wet servo moves to 90° for 3 seconds.
+4. If neither condition is triggered, both servos stay at 0° and the item follows the default route to the Dry compartment.
+
+Software Setup
+
+1. Install the Arduino IDE.
+2. The Servo library is included with the Arduino IDE.
+3. Connect the Arduino Uno to your computer with a USB cable.
+4. Open src/waste_segregation_bin.ino in the Arduino IDE.
+5. Select Tools → Board → Arduino Uno and the correct Tools → Port.
+6. Click Upload.
+7. Optionally, open Tools → Serial Monitor and set the baud rate to 9600 to view output.
+
+Usage and Testing
+
+1. Power the Arduino through USB.
+2. Place an item on the inclined entry path.
+3. Observe which gate moves and where the item lands.
+
+Suggested test record:
+
+Metal test: sample used, sensor output, servo movement, final compartment
+Wet-waste test: sample used, analog reading, comparison with threshold 500, servo movement, final compartment
+Dry-waste test: confirm neither condition triggers and the item reaches the Dry compartment
+Mixed-condition test: check behaviour when both sensor conditions are triggered
+Repeatability test: repeat each category several times and record correct and incorrect outcomes
+
+Known Limitations
+
+No dedicated dry-waste sensor. Dry waste is only the default route when neither other condition is triggered.
+Rain sensor is a proxy. It does not reliably identify every type of wet waste, and the threshold of 500 may need calibration for the actual sensor and samples.
+Metal sensor module not identified. Its sensitivity depends on the specific module and its adjustment.
+Overlapping conditions. The two checks run one after another, not as an if–else-if chain. If both are active in the same loop, both servo routines can run.
+Blocking delays. The 3-second delay() calls slow the response and make the system less suitable for continuous feeding.
+Demonstration build only. The enclosure and exposed wiring are not suitable for unsupervised public or outdoor use.
+No measured results. Accuracy, capacity, durability and long-term reliability have not been measured.
+
+Future Enhancements
+
+Add a dedicated sensing method for dry waste
+Calibrate the wet-sensing threshold using recorded readings
+Enforce one route per item with a defined priority
+Replace delay() with non-blocking timing using millis()
+Add an item-detection sensor at the entry point to trigger one sorting cycle per item
+Improve the mechanical diverter, compartment sealing and wiring protection
+Add LEDs or a display to show the detected category and system status
+Run repeated controlled trials and report measured sorting accuracy and failure cases
+
+Project Structure
+
+automated-waste-segregation-bin/
+├── README.md
+├── src/
+│   └── waste_segregation_bin.ino
+├── docs/            (optional: final report PDF)
+└── images/          (optional: prototype photos)
+
+Team
+
+Team Chrono Logic (24-Hour Hackathon)
+
+Deepika P (Team Leader)
+Akshaya R
+Aditi M
+Inaaya Mohamed
+Sanjana Roshini S
