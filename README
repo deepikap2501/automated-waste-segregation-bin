@@ -1,7 +1,3 @@
-
-
-
-
 Automated Waste Segregation Bin
 
 An Arduino Uno prototype that routes waste into three compartments (Metal, Wet and Dry) using a metal-detection sensor, a rain/moisture sensor and two servo-controlled gates.
